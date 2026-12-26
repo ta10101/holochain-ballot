@@ -21,7 +21,7 @@ This is a **practical sketch**, not a formal security audit. It helps readers de
 
 **Risk:** One person operates many agents; without eligibility controls, they might register and vote multiple times if policy allowed it.
 
-**Current mitigation:** **One vote per agent** per election (coordinator checks existing ballot links for the same author). **Not** one vote per human.
+**Current mitigation:** **One vote per agent** per election (integrity checks the voter's own source chain). **Not** one vote per human.
 
 **Gap:** **Binding an agent key to one human** is still organizational; v1 patterns (allowlist, registrar) are in [ELIGIBILITY.md](ELIGIBILITY.md).
 
@@ -43,9 +43,9 @@ This is a **practical sketch**, not a formal security audit. It helps readers de
 
 ### 4. Coordinator logic trust
 
-**Risk:** Coordinator zome code enforces register-before-vote, duplicate registration, and duplicate vote checks. Bugs or consensus issues could, in theory, affect outcomes.
+**Risk:** Anyone can run a modified coordinator. Rules that exist only there can be bypassed: **election phase** (registering or voting while closed) and **`max_registrations`**. Integrity also does not restrict who publishes an `Election` update; the honest coordinator ignores updates that are not from the creator.
 
-**Mitigation:** Tests + integrity validation on stored entry shapes; **peer validation** still applies to published data.
+**Mitigation:** Integrity enforces the allowlist, register-before-vote, one registration and one vote per agent, and that votes, registrations and their links cannot be altered or deleted. `tests/voting-integrity-rules.test.js` attacks these rules with a modified client. A voter who **forks** their own chain can sign one vote per fork; Holochain can detect forks, and `get_tally` counts one vote per agent.
 
 **Gap:** Formal review, fuzzing, and external audit for high-stakes use—not done here.
 
@@ -69,9 +69,11 @@ This is a **practical sketch**, not a formal security audit. It helps readers de
 
 | Concern | Addressed today? | Notes |
 |--------|-------------------|--------|
-| Double voting (same agent) | Yes | Coordinator + links |
-| Duplicate registration (same agent) | Yes | Coordinator |
-| Vote without registration | Yes | Coordinator |
+| Double voting (same agent) | Yes | Integrity + coordinator; tally counts one per agent |
+| Duplicate registration (same agent) | Yes | Integrity + coordinator |
+| Vote without registration | Yes | Integrity + coordinator |
+| Altering or deleting votes | Yes | Integrity |
+| Voting or registering in the wrong phase; exceeding `max_registrations` | **Partly** | Coordinator only; a modified client can bypass it |
 | One human, one vote | **No** | Allowlist/registrar patterns exist ([ELIGIBILITY.md](ELIGIBILITY.md)); binding key to person remains organizational |
 | Secret ballot | **No** | Transparent DHT model; **NO-GO** for alternate DNA in this repo ([SCOPE.md](SCOPE.md)) |
 | Government-grade certification | **No** | Out of scope per [SCOPE.md](SCOPE.md) |

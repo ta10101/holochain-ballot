@@ -1,0 +1,15 @@
+[package]
+name = "rogue"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+name = "rogue"
+
+[dependencies]
+serde = "1"
+hdk = "=0.7.3"
+holochain_serialized_bytes = "=0.0.57"
+voting_integrity = { path = "../../../dnas/voting/zomes/integrity/voting_integrity" }

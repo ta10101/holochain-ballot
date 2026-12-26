@@ -42,7 +42,7 @@ After the `.happ` exists:
 npm run docker:test
 ```
 
-Vitest files under `tests/`: two-player smoke, **four-player** tally, **guard** cases, **P1** lifecycle/allowlist (`voting-p1.test.js`), **P2** registration cap (`voting-p2.test.js`), **shared entries** — voters with identical registrations/votes (`voting-shared-entries.test.js`).
+Vitest files under `tests/`: two-player smoke, **four-player** tally, **guard** cases, **P1** lifecycle/allowlist (`voting-p1.test.js`), **P2** registration cap (`voting-p2.test.js`), **shared entries** — voters with identical registrations/votes (`voting-shared-entries.test.js`), **integrity rules** attacked by a modified client (`voting-integrity-rules.test.js`, fixture in `tests/fixtures/rogue/`).
 
 **CI:** GitHub Actions (`.github/workflows/ci.yml`) runs the same Docker build + Tryorama on push/PR to `main` or `master`.
 
@@ -117,12 +117,13 @@ The showcase mentions the **live DNA dashboard** on port **3456** when you run `
 ```bash
 nix develop
 npm run build:happ
+npm run build:rogue   # test-only modified client
 npm run test:only
 ```
 
 ## Rules enforced (summary)
 
-- **Integrity:** election title/options bounds (length and count caps), non-empty options, optional **allowlist** size cap, vote `choice_index` in range for the referenced election.
+- **Integrity:** election title/options bounds (length and count caps), non-empty options, optional **allowlist** size cap, vote `choice_index` in range for the referenced election; allowlist membership, registration before voting, one registration and one vote per agent; votes and registrations cannot be altered or deleted.
 - **Coordinator:** **register** before **vote**; **one registration per agent per election**; **one vote per agent**; duplicate checks use `VoterRegistration` / `Ballot` links from the election entry. **Phases** (`draft`, `open_registration`, `open_voting`, `closed`, legacy `active`) gate registration and voting; only the **creator** may call **`advance_election_phase`** (see [docs/ELECTION_LIFECYCLE.md](docs/ELECTION_LIFECYCLE.md)). Optional **`max_registrations`** caps distinct registrants ([docs/LIMITS.md](docs/LIMITS.md)).
 
 Holochain is not HTTP: there are **no classic request rate limits** on the DHT. Production deployments should use **capabilities**, client UX, and operational monitoring as appropriate. See **[docs/SCOPE.md](docs/SCOPE.md)** and **[docs/THREAT_MODEL.md](docs/THREAT_MODEL.md)** before relying on this in a pilot.

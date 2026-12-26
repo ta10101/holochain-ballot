@@ -1,6 +1,6 @@
 # Capabilities / roles (v1)
 
-Minimal **role model** for the voting coordinator zome. Capabilities are enforced **only inside coordinator functions** (not Holochain capability tokens unless you add them in a later change).
+Minimal **role model** for the voting coordinator zome. Roles are checked in coordinator functions (not Holochain capability tokens unless you add them in a later change). The rules that also hold against a modified client are listed in [VOTE_PATH.md](VOTE_PATH.md).
 
 ## Roles
 

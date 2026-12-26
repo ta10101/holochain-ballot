@@ -401,7 +401,7 @@ fn get_tally(election_action: ActionHash) -> ExternResult<TallyOutput> {
     let (_, election) = get_latest_election_for_create(election_action.clone())?;
 
     let mut counts = vec![0u32; election.options.len()];
-    let mut vote_action_hashes: Vec<ActionHash> = Vec::new();
+    let mut votes: Vec<(ActionHash, AgentPubKey, u32)> = Vec::new();
 
     let links = get_links(
         LinkQuery::try_new(election_eh, LinkTypes::Ballot)?,
@@ -416,15 +416,29 @@ fn get_tally(election_action: ActionHash) -> ExternResult<TallyOutput> {
                     .to_app_option()
                     .map_err(|e| wasm_error!(WasmErrorInner::Guest(e.to_string())))?
                     .ok_or_else(|| wasm_error!(WasmErrorInner::Guest("vote entry missing".into())))?;
-                if let Some(slot) = counts.get_mut(vote.choice_index as usize) {
-                    *slot += 1;
-                }
-                vote_action_hashes.push(vote_rec.action_address().clone());
+                votes.push((
+                    vote_rec.action_address().clone(),
+                    vote_rec.action().author().clone(),
+                    vote.choice_index,
+                ));
             }
         }
     }
 
-    vote_action_hashes.sort_by(|a, b| a.get_raw_32().cmp(b.get_raw_32()));
+    // Count one vote per agent, lowest action hash first, so all peers agree. Integrity already
+    // rejects a second vote on one chain; this covers repeated links and forked chains.
+    votes.sort_by(|a, b| a.0.get_raw_32().cmp(b.0.get_raw_32()));
+    let mut counted: HashSet<AgentPubKey> = HashSet::new();
+    let mut vote_action_hashes: Vec<ActionHash> = Vec::new();
+    for (vote_ah, author, choice_index) in votes {
+        if !counted.insert(author) {
+            continue;
+        }
+        if let Some(slot) = counts.get_mut(choice_index as usize) {
+            *slot += 1;
+        }
+        vote_action_hashes.push(vote_ah);
+    }
 
     Ok(TallyOutput {
         title: election.title,

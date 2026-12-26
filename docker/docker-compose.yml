@@ -79,7 +79,7 @@ services:
       - |
         set -eu
         test -f /work/workdir/holochain-ballot.happ || { echo "Missing workdir/holochain-ballot.happ — run npm run docker:build:happ first"; exit 1; }
-        nix develop --accept-flake-config --command bash -lc 'npm ci && npm run test:only'
+        nix develop --accept-flake-config --command bash -lc 'npm ci && npm run build:rogue && npm run test:only'
 
   # Same toolchain as tryorama, but runs scripts/visible-voting-demo.mjs (readable play-by-play).
   demo-visible:

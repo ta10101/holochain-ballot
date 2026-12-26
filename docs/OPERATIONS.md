@@ -42,7 +42,8 @@ If you already have Nix tooling locally:
 1. Enter shell: `nix develop`
 2. Install JS deps (once per lock update): `npm ci`
 3. Build + pack: `npm run build:happ`
-4. Test: `npm run test:only`
+4. Build the test-only rogue client: `npm run build:rogue`
+5. Test: `npm run test:only`
 
 Notes:
 

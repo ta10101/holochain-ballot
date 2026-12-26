@@ -15,7 +15,7 @@ This document matches **P1** in [`ROADMAP.md`](ROADMAP.md).
 
 - **Small pilots / DAOs** already know their member keys or can exchange them out-of-band (chat, org directory, prior membership app).
 - **Less code and fewer trust edges** than a dedicated registrar that signs claims or maintains a separate registry entry type.
-- **Clear semantics**: the creator sets the list at creation time; the coordinator enforces it at `register_voter`.
+- **Clear semantics**: the creator sets the list at creation time; the integrity zome enforces it on every registration, and the coordinator checks it early at `register_voter`.
 
 ### Out of scope for v1
 
