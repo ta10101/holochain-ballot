@@ -29,6 +29,8 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Fixed
 
+- **BREAKING (security):** The integrity zome now enforces the allowlist, registration before voting, and one registration and one vote per agent. It also rejects updates and deletes of votes and registrations, link deletion, and links to other agents' entries. Previously a modified client could vote repeatedly or remove everyone's votes. The DNA hash changes. Phase and `max_registrations` remain coordinator-only.
+- `get_tally` counts at most one vote per agent, so repeated ballot links no longer inflate the result.
 - **BREAKING:** `VoterRegistration` and `Ballot` links now target action hashes instead of entry hashes. Identical registrations and same-option votes share one entry hash, so voters could be mistaken for each other: `max_registrations` was not enforced after the first registrant and `vote_action_hashes` could be wrong. Covered by `tests/voting-shared-entries.test.js`.
 
 ### Changed

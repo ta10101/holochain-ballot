@@ -30,7 +30,7 @@ async function setup(scenario, seed, election = {}) {
     ...election,
   });
   const dna = players[0].cells.find((c) => c.name === "voting")?.cell_id[0];
-  const sync = () => dhtSync(players, dna, { interval: 200, timeout: 60_000 });
+  const sync = () => dhtSync(players, dna, 200, 60_000);
   await sync();
   return { players, electionAh, sync };
 }

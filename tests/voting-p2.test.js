@@ -35,7 +35,7 @@ test("rejects register when max_registrations reached", async () => {
       },
     });
     const dna = alice.cells.find((c) => c.name === "voting")?.cell_id[0];
-    await dhtSync([alice, bob], dna, { interval: 200, timeout: 60_000 });
+    await dhtSync([alice, bob], dna, 200, 60_000);
 
     await alice.appWs.callZome({
       role_name: "voting",
@@ -43,7 +43,7 @@ test("rejects register when max_registrations reached", async () => {
       fn_name: "register_voter",
       payload: electionAh,
     });
-    await dhtSync([alice, bob], dna, { interval: 200, timeout: 60_000 });
+    await dhtSync([alice, bob], dna, 200, 60_000);
 
     await expect(
       bob.appWs.callZome({

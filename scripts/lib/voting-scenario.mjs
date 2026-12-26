@@ -154,7 +154,7 @@ export async function runVotingDemo(opts) {
 
     await banner("3) DHT sync — every peer learns about the election from the network");
     await note("Waiting for gossip so all nodes can register and vote against the same election…");
-    await dhtSync(players, dna, { interval: 200, timeout: 60_000 });
+    await dhtSync(players, dna, 200, 60_000);
     await note("Sync complete.");
     await pause();
 
@@ -174,7 +174,7 @@ export async function runVotingDemo(opts) {
       await pause();
 
       await banner("5) DHT sync — peers see updated election phase");
-      await dhtSync(players, dna, { interval: 200, timeout: 60_000 });
+      await dhtSync(players, dna, 200, 60_000);
       await note("Sync complete.");
       await pause();
     }
@@ -211,7 +211,7 @@ export async function runVotingDemo(opts) {
       await pause();
 
       await banner("8) DHT sync after phase change");
-      await dhtSync(players, dna, { interval: 200, timeout: 60_000 });
+      await dhtSync(players, dna, 200, 60_000);
       await note("Sync complete.");
       await pause();
     }
@@ -236,7 +236,7 @@ export async function runVotingDemo(opts) {
         ? "10) DHT sync again so all nodes see every vote"
         : "6) DHT sync again so all nodes see every vote",
     );
-    await dhtSync(players, dna, { interval: 200, timeout: 60_000 });
+    await dhtSync(players, dna, 200, 60_000);
     await note("Done.");
     await pause();
 

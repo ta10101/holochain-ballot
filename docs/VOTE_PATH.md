@@ -22,14 +22,22 @@ This doc satisfies **P2.1** in [ROADMAP.md](ROADMAP.md). Pair it with [TALLY_AUD
 |-----------|----------------|
 | Election has non-empty title, ≥ 2 options, option strings within global bounds | Integrity `Election`; coordinator pre-check |
 | `choice_index` ∈ `[0, options.len())` for the referenced election | Integrity `Vote`; coordinator |
-| At most **one** `Registration` per agent per election (same initial pubkey as author) | Coordinator (`register_voter`) |
-| **Register** before **vote** | Coordinator (`cast_vote`) |
-| At most **one** `Vote` per agent per election | Coordinator (`cast_vote`) |
+| At most **one** `Registration` per agent per election (same initial pubkey as author) | Integrity `Registration`; coordinator (`register_voter`) |
+| **Register** before **vote** | Integrity `Vote`; coordinator (`cast_vote`) |
+| At most **one** `Vote` per agent per election | Integrity `Vote`; coordinator (`cast_vote`); `get_tally` counts one vote per agent |
+| Registrations and votes cannot be updated; no entry or link of this DNA can be deleted | Integrity |
+| Ballot / registration links go from the right election to the link author's **own** vote / registration | Integrity |
 | Phase allows action (`draft` → no register/vote; `open_registration` → register only; `open_voting` → vote only; `closed` → neither; `active` → legacy both) | Coordinator |
-| Allowlist: if `Election.allowed_voters` is `Some`, only listed agents may register | Coordinator |
+| Allowlist: if `Election.allowed_voters` is `Some`, only listed agents may register | Integrity `Registration`; coordinator |
 | Registration cap: if `Election.max_registrations` is `Some(n)`, at most **n** distinct registrants | Coordinator (after duplicate check); bounds in integrity |
 | Only **election creator** may `advance_election_phase` | Coordinator |
 | Phase transitions match the allowed graph in [ELECTION_LIFECYCLE.md](ELECTION_LIFECYCLE.md) | Coordinator |
+
+### How integrity checks "once per agent"
+
+Validation of a `Registration` or `Vote` walks the author's **own source chain** from the action before it back to genesis (`must_get_agent_activity`). That range is fixed by the action itself, so every validator reaches the same verdict. Validation cost grows with the length of the voter's chain.
+
+Phase and `max_registrations` stay coordinator-only: they depend on time and on other agents' data, which validators cannot check deterministically.
 
 ## Edge cases and failure modes
 

@@ -22,6 +22,7 @@ Given `election_create_action` `C` and a tally object `T`:
 4. For each link target **action hash**, **`get`** the vote record:
    - Deserialize `Vote`; confirm `vote.election_action == C` (must reference the **create** hash).
    - Confirm `vote.choice_index < m` (integrity should have enforced this at publish time).
+   - Skip the vote if its author was already counted (process votes in ascending raw hash order).
    - Confirm the record author is **registered** for this election (optional stricter audit: walk `VoterRegistration` links and match author).
    - Increment `counts[vote.choice_index]`.
    - Append `vote_record.action_address()` to `seen_hashes`.
@@ -33,7 +34,7 @@ If any peer returns a different tally for the same `C` after sufficient gossip, 
 ## Limitations auditors should know
 
 - **Excluded votes:** Entries that failed validation or were never integrated on your node won’t appear in your link scan.
-- **Deduplication:** The coordinator assumes one vote per agent; the link set could be examined for duplicate authors if you want an extra check.
+- **Deduplication:** Integrity rejects a second vote on the same chain. `get_tally` also counts at most one vote per agent (lowest action hash), which covers repeated links and forked chains.
 - **Registration cap / allowlist:** Affect *who may vote*, not the ballot math once votes exist.
 
 ## Optional export format

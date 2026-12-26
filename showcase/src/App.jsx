@@ -87,7 +87,8 @@ export default function App() {
           <li style={{ marginBottom: 8 }}>
             <strong>Integrity zome:</strong> election title non-empty, ≥2 non-empty options, caps on title length,
             option count, and option string length; vote must reference a stored election and use a valid choice index;
-            registration must reference an existing election action.
+            registration must reference an existing election action. Also enforces the allowlist, registration before
+            voting, and one registration and one vote per agent; votes cannot be altered or deleted.
           </li>
           <li style={{ marginBottom: 8 }}>
             <strong>Coordinator zome:</strong> requires a <code className="mono">VoterRegistration</code> link from the

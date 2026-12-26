@@ -42,7 +42,7 @@ test("rejects register when not on allowlist", async () => {
       },
     });
     const dna = alice.cells.find((c) => c.name === "voting")?.cell_id[0];
-    await dhtSync([alice, bob], dna, { interval: 200, timeout: 60_000 });
+    await dhtSync([alice, bob], dna, 200, 60_000);
 
     await alice.appWs.callZome({
       role_name: "voting",
@@ -104,7 +104,7 @@ test("lifecycle: draft → register → vote → closed rejects vote", async () 
       },
     });
     const dna = alice.cells.find((c) => c.name === "voting")?.cell_id[0];
-    await dhtSync([alice, bob], dna, { interval: 200, timeout: 60_000 });
+    await dhtSync([alice, bob], dna, 200, 60_000);
 
     await alice.appWs.callZome({
       role_name: "voting",
@@ -116,6 +116,8 @@ test("lifecycle: draft → register → vote → closed rejects vote", async () 
         next_phase: "open_registration",
       },
     });
+    // Bob must see the new phase before he can register.
+    await dhtSync([alice, bob], dna, 200, 60_000);
 
     await alice.appWs.callZome({
       role_name: "voting",
@@ -130,7 +132,7 @@ test("lifecycle: draft → register → vote → closed rejects vote", async () 
       payload: electionAh,
     });
 
-    await dhtSync([alice, bob], dna, { interval: 200, timeout: 60_000 });
+    await dhtSync([alice, bob], dna, 200, 60_000);
 
     await expect(
       alice.appWs.callZome({
@@ -152,7 +154,7 @@ test("lifecycle: draft → register → vote → closed rejects vote", async () 
       },
     });
 
-    await dhtSync([alice, bob], dna, { interval: 200, timeout: 60_000 });
+    await dhtSync([alice, bob], dna, 200, 60_000);
 
     await alice.appWs.callZome({
       role_name: "voting",
@@ -178,7 +180,7 @@ test("lifecycle: draft → register → vote → closed rejects vote", async () 
       },
     });
 
-    await dhtSync([alice, bob], dna, { interval: 200, timeout: 60_000 });
+    await dhtSync([alice, bob], dna, 200, 60_000);
 
     await expect(
       alice.appWs.callZome({
@@ -209,7 +211,7 @@ test("non-creator cannot advance_election_phase", async () => {
       },
     });
     const dna = alice.cells.find((c) => c.name === "voting")?.cell_id[0];
-    await dhtSync([alice, bob], dna, { interval: 200, timeout: 60_000 });
+    await dhtSync([alice, bob], dna, 200, 60_000);
 
     await expect(
       bob.appWs.callZome({

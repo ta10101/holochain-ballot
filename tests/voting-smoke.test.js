@@ -39,7 +39,7 @@ test("holochain-ballot: register, vote, tally, reject double vote", async () => 
 
     const dna = alice.cells.find((c) => c.name === "voting")?.cell_id[0];
     expect(dna).toBeDefined();
-    await dhtSync([alice, bob], dna, { interval: 200, timeout: 60_000 });
+    await dhtSync([alice, bob], dna, 200, 60_000);
 
     await alice.appWs.callZome({
       role_name: "voting",
@@ -67,7 +67,7 @@ test("holochain-ballot: register, vote, tally, reject double vote", async () => 
       payload: { election_action: electionAh, choice_index: 2 },
     });
 
-    await dhtSync([alice, bob], dna, { interval: 200, timeout: 60_000 });
+    await dhtSync([alice, bob], dna, 200, 60_000);
 
     const tallyAlice = await alice.appWs.callZome({
       role_name: "voting",
