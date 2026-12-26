@@ -19,7 +19,7 @@ Given `election_create_action` `C` and a tally object `T`:
 1. **Resolve election** — Load the latest `Election` for `C` (same walk the coordinator uses: creator update chain from `C`). Note `options.len()` as `m`.
 2. **Initialize** — `counts = [0, …, 0]` length `m`; `seen_hashes = []`.
 3. **Enumerate ballot links** — `LinkQuery` with base = **entry hash of the create action** for `C` (not latest update entry hash), link type **Ballot**.
-4. For each link target entry hash, **`get`** the vote record:
+4. For each link target **action hash**, **`get`** the vote record:
    - Deserialize `Vote`; confirm `vote.election_action == C` (must reference the **create** hash).
    - Confirm `vote.choice_index < m` (integrity should have enforced this at publish time).
    - Confirm the record author is **registered** for this election (optional stricter audit: walk `VoterRegistration` links and match author).

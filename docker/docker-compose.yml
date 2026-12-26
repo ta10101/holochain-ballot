@@ -29,7 +29,7 @@ services:
     image: nixos/nix:latest
     working_dir: /work
     environment:
-      HOLONIX_REF: ${HOLONIX_REF:-main-0.6}
+      HOLONIX_REF: ${HOLONIX_REF:-main-0.7}
     volumes:
       - type: bind
         source: ..
@@ -43,7 +43,7 @@ services:
       - -ec
       - |
         set -eu
-        REF="$${HOLONIX_REF:-main-0.6}"
+        REF="$${HOLONIX_REF:-main-0.7}"
         cd /work/dnas/voting/workdir
         nix run "github:holochain/holonix?ref=$${REF}#hc" -- dna pack .
         cd /work/workdir

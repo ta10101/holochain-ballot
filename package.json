@@ -25,8 +25,8 @@
     "showcase:build": "npm run build --prefix showcase"
   },
   "devDependencies": {
-    "@holochain/client": "^0.20.0",
-    "@holochain/tryorama": "^0.19.0",
-    "vitest": "^3.0.5"
+    "@holochain/client": "^0.21.3",
+    "@holochain-open-dev/tryorama": "^0.21.0",
+    "vitest": "^5.1.2"
   }
 }

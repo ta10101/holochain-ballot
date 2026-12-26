@@ -27,8 +27,15 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 - P5.2 explicit secret-ballot **NO-GO** decision recorded in `docs/SCOPE.md`
 - `docs/LAUNCH_KIT.md` with copy-ready awareness posts, pitch text, and rollout checklist
 
+### Fixed
+
+- **BREAKING:** `VoterRegistration` and `Ballot` links now target action hashes instead of entry hashes. Identical registrations and same-option votes share one entry hash, so voters could be mistaken for each other: `max_registrations` was not enforced after the first registrant and `vote_action_hashes` could be wrong. Covered by `tests/voting-shared-entries.test.js`.
+
 ### Changed
 
+- **BREAKING:** Upgraded from Holochain 0.6.1-rc to **0.7.3** (`hdk` 0.7.3, `hdi` 0.8.3, `@holochain/client` 0.21, Holonix `main-0.7`). The DNA hash changes and 0.6 conductor data cannot be migrated: existing elections do not carry over, and all peers must upgrade together.
+- Tests and demos use the community-maintained `@holochain-open-dev/tryorama`; the Holochain team no longer maintains `@holochain/tryorama` for 0.7+.
+- Vitest 3 → 5 and refreshed npm lockfiles to clear known advisories.
 - Roadmap: **P5.3** marked **N/A** under [SCOPE.md](docs/SCOPE.md) **NO-GO**; “Current focus” points to maintenance/pilots instead of an open P5 phase.
 - Docs: [THREAT_MODEL.md](docs/THREAT_MODEL.md) and cross-links updated so P1–P4 completion and P5 **NO-GO** are not described as unfinished roadmap work.
 - Voting DNA supports optional per-election `max_registrations` cap with coordinator and integrity checks.

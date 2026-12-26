@@ -8,17 +8,15 @@ use voting_integrity::{
 };
 
 fn entry_hash_from_record(rec: &Record) -> ExternResult<EntryHash> {
-    match rec.action() {
-        Action::Create(c) => Ok(c.entry_hash.clone()),
-        Action::Update(u) => Ok(u.entry_hash.clone()),
-        _ => Err(wasm_error!(WasmErrorInner::Guest(
+    rec.action().entry_hash().cloned().ok_or_else(|| {
+        wasm_error!(WasmErrorInner::Guest(
             "expected Create or Update action".into()
-        ))),
-    }
+        ))
+    })
 }
 
 fn require_election_create_shape(rec: &Record) -> ExternResult<()> {
-    if !matches!(rec.action(), Action::Create(_)) {
+    if !matches!(rec.action().data, ActionData::Create(_)) {
         return Err(wasm_error!(WasmErrorInner::Guest(
             "election_action must be the election create action hash".into(),
         )));
@@ -110,8 +108,8 @@ fn count_distinct_registrants(election_eh: EntryHash) -> ExternResult<usize> {
     )?;
     let mut authors: Vec<AgentPubKey> = Vec::new();
     for link in links {
-        if let Some(reg_eh) = link.target.into_entry_hash() {
-            if let Some(reg_rec) = get(reg_eh, GetOptions::network())? {
+        if let Some(reg_ah) = link.target.into_action_hash() {
+            if let Some(reg_rec) = get(reg_ah, GetOptions::network())? {
                 let a = reg_rec.action().author().clone();
                 if !authors.iter().any(|k| k == &a) {
                     authors.push(a);
@@ -286,8 +284,8 @@ fn register_voter(election_action: ActionHash) -> ExternResult<()> {
         GetStrategy::default(),
     )?;
     for link in existing {
-        if let Some(reg_eh) = link.target.clone().into_entry_hash() {
-            if let Some(reg_rec) = get(reg_eh, GetOptions::network())? {
+        if let Some(reg_ah) = link.target.clone().into_action_hash() {
+            if let Some(reg_rec) = get(reg_ah, GetOptions::network())? {
                 if *reg_rec.action().author() == me {
                     return Err(wasm_error!(WasmErrorInner::Guest(
                         "this agent is already registered for this election".into(),
@@ -310,11 +308,11 @@ fn register_voter(election_action: ActionHash) -> ExternResult<()> {
         election_action: election_action.clone(),
     };
     let reg_ah = create_entry(EntryTypes::Registration(reg))?;
-    let reg_rec = must_get_valid_record(reg_ah)?;
-    let reg_eh = entry_hash_from_record(&reg_rec)?;
+    // Link the action, not the entry: every registration for an election has identical
+    // content, so all voters share one entry hash.
     create_link(
         election_eh,
-        reg_eh,
+        reg_ah,
         LinkTypes::VoterRegistration,
         (),
     )?;
@@ -348,8 +346,8 @@ fn cast_vote(input: CastVoteInput) -> ExternResult<ActionHash> {
     )?;
     let mut is_registered = false;
     for link in reg_links {
-        if let Some(reg_eh) = link.target.clone().into_entry_hash() {
-            if let Some(reg_rec) = get(reg_eh, GetOptions::network())? {
+        if let Some(reg_ah) = link.target.clone().into_action_hash() {
+            if let Some(reg_rec) = get(reg_ah, GetOptions::network())? {
                 if *reg_rec.action().author() == me {
                     is_registered = true;
                     break;
@@ -369,8 +367,8 @@ fn cast_vote(input: CastVoteInput) -> ExternResult<ActionHash> {
     )?;
 
     for link in links {
-        if let Some(vote_eh) = link.target.clone().into_entry_hash() {
-            if let Some(vote_rec) = get(vote_eh, GetOptions::network())? {
+        if let Some(vote_ah) = link.target.clone().into_action_hash() {
+            if let Some(vote_rec) = get(vote_ah, GetOptions::network())? {
                 if *vote_rec.action().author() == me {
                     return Err(wasm_error!(WasmErrorInner::Guest(
                         "this agent already voted in this election".into(),
@@ -385,11 +383,10 @@ fn cast_vote(input: CastVoteInput) -> ExternResult<ActionHash> {
         choice_index: input.choice_index,
     };
     let vote_ah = create_entry(EntryTypes::Vote(vote))?;
-    let vote_rec = must_get_valid_record(vote_ah.clone())?;
-    let vote_eh = entry_hash_from_record(&vote_rec)?;
+    // Link the action, not the entry: votes for the same option share one entry hash.
     create_link(
         election_eh,
-        vote_eh,
+        vote_ah.clone(),
         LinkTypes::Ballot,
         (),
     )?;
@@ -412,8 +409,8 @@ fn get_tally(election_action: ActionHash) -> ExternResult<TallyOutput> {
     )?;
 
     for link in links {
-        if let Some(vote_eh) = link.target.clone().into_entry_hash() {
-            if let Some(vote_rec) = get(vote_eh, GetOptions::network())? {
+        if let Some(vote_ah) = link.target.clone().into_action_hash() {
+            if let Some(vote_rec) = get(vote_ah, GetOptions::network())? {
                 let vote: Vote = vote_rec
                     .entry()
                     .to_app_option()
