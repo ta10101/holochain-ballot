@@ -43,7 +43,7 @@ This is a **practical sketch**, not a formal security audit. It helps readers de
 
 ### 4. Coordinator logic trust
 
-**Risk:** Anyone can run a modified coordinator. Rules that exist only there can be bypassed: **election phase** (registering or voting while closed) and **`max_registrations`**. Integrity also does not restrict who publishes an `Election` update; the honest coordinator ignores updates that are not from the creator.
+**Risk:** Anyone can run a modified coordinator. Rules that exist only there can be bypassed: **election phase** (registering or voting while closed) and **`max_registrations`**. Integrity also does not restrict who publishes an `Election` update; the honest coordinator ignores updates that are not from the creator, and takes only the phase from those that are, so options cannot be renamed after voting.
 
 **Mitigation:** Integrity enforces the allowlist, register-before-vote, one registration and one vote per agent, and that votes, registrations and their links cannot be altered or deleted. `tests/voting-integrity-rules.test.js` attacks these rules with a modified client. A voter who **forks** their own chain can sign one vote per fork; Holochain can detect forks, and `get_tally` counts one vote per agent.
 

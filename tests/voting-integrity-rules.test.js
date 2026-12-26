@@ -113,3 +113,39 @@ test("integrity: votes cannot be changed, removed or miscounted", async () => {
     }
   });
 });
+
+test("an election creator cannot relabel votes by updating the election", async () => {
+  await withAliceAndRogueBob("holochain_ballot_election_update", async ({ alice, bob, sync }) => {
+    const election_action = await voting(bob, "create_election", {
+      title: "Original",
+      options: ["A", "B"],
+    });
+    await sync();
+    await voting(alice, "register_voter", election_action);
+    await voting(alice, "cast_vote", { election_action, choice_index: 0 });
+    await sync();
+
+    await rogue(bob, "raw_update_election", {
+      original: election_action,
+      election: {
+        title: "Changed",
+        options: ["B", "A", "C"],
+        phase: "closed",
+        allowed_voters: null,
+        max_registrations: null,
+      },
+    });
+    await sync();
+
+    // The new phase applies, so Alice has seen the update.
+    await expect
+      .soft(voting(alice, "cast_vote", { election_action, choice_index: 0 }))
+      .rejects.toThrow(/voting is not open/i);
+    for (const p of [alice, bob]) {
+      const tally = await voting(p, "get_tally", election_action);
+      expect.soft(tally.title).toBe("Original");
+      expect.soft(tally.options).toEqual(["A", "B"]);
+      expect.soft(tally.counts).toEqual([1, 0]);
+    }
+  });
+});

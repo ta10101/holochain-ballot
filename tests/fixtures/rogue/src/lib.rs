@@ -2,7 +2,7 @@
 //! check, so tests can prove which rules the integrity zome enforces on its own.
 
 use hdk::prelude::*;
-use voting_integrity::{EntryTypes, LinkTypes, Registration, Vote};
+use voting_integrity::{Election, EntryTypes, LinkTypes, Registration, Vote};
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct RawVoteInput {
@@ -15,6 +15,12 @@ pub struct RawUpdateVoteInput {
     pub original: ActionHash,
     pub election_action: ActionHash,
     pub choice_index: u32,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+pub struct RawUpdateElectionInput {
+    pub original: ActionHash,
+    pub election: Election,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -54,6 +60,11 @@ fn raw_update_vote(input: RawUpdateVoteInput) -> ExternResult<ActionHash> {
             choice_index: input.choice_index,
         }),
     )
+}
+
+#[hdk_extern]
+fn raw_update_election(input: RawUpdateElectionInput) -> ExternResult<ActionHash> {
+    update_entry(input.original, EntryTypes::Election(input.election))
 }
 
 #[hdk_extern]

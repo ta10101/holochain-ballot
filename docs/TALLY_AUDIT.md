@@ -6,7 +6,7 @@
 
 The coordinator zome returns:
 
-- **`title`**, **`options`** — from the **latest** `Election` state for the given create hash (same as user-visible ballot labels).
+- **`title`**, **`options`** — from the election's **create** record. Later updates cannot change them.
 - **`counts`** — `counts[i]` = number of **accepted** votes with `choice_index == i`, counted from **Ballot** links off the election’s **create** entry hash.
 - **`vote_action_hashes`** — the **`ActionHash` of each vote record** counted, sorted by raw hash bytes (deterministic order, not timestamp order).
 
@@ -16,7 +16,7 @@ Each hash identifies the **`create_entry` action** for a `Vote` on the voter’s
 
 Given `election_create_action` `C` and a tally object `T`:
 
-1. **Resolve election** — Load the latest `Election` for `C` (same walk the coordinator uses: creator update chain from `C`). Note `options.len()` as `m`.
+1. **Resolve election** — Load the `Election` from the create record `C`, not from later updates. Note `options.len()` as `m`.
 2. **Initialize** — `counts = [0, …, 0]` length `m`; `seen_hashes = []`.
 3. **Enumerate ballot links** — `LinkQuery` with base = **entry hash of the create action** for `C` (not latest update entry hash), link type **Ballot**.
 4. For each link target **action hash**, **`get`** the vote record:
