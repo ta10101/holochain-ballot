@@ -18,6 +18,10 @@ services:
         source: ./nix.conf
         target: /etc/nix/nix.conf
         read_only: true
+      - type: bind
+        source: ./gitconfig
+        target: /root/.gitconfig
+        read_only: true
     command:
       - sh
       - -ec
@@ -37,6 +41,10 @@ services:
       - type: bind
         source: ./nix.conf
         target: /etc/nix/nix.conf
+        read_only: true
+      - type: bind
+        source: ./gitconfig
+        target: /root/.gitconfig
         read_only: true
     command:
       - sh
@@ -61,6 +69,10 @@ services:
         source: ./nix.conf
         target: /etc/nix/nix.conf
         read_only: true
+      - type: bind
+        source: ./gitconfig
+        target: /root/.gitconfig
+        read_only: true
     command:
       - sh
       - -ec
@@ -82,6 +94,10 @@ services:
       - type: bind
         source: ./nix.conf
         target: /etc/nix/nix.conf
+        read_only: true
+      - type: bind
+        source: ./gitconfig
+        target: /root/.gitconfig
         read_only: true
     command:
       - sh
@@ -109,6 +125,10 @@ services:
       - type: bind
         source: ./nix.conf
         target: /etc/nix/nix.conf
+        read_only: true
+      - type: bind
+        source: ./gitconfig
+        target: /root/.gitconfig
         read_only: true
     command:
       - sh
