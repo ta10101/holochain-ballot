@@ -31,7 +31,7 @@ Any other pair is rejected by the coordinator.
 
 ## Resolving “current” election state
 
-`create_entry` and subsequent **`update_entry`** calls on the creator’s chain may change serialized election bytes (new entry hash). **Ballot and registration links** stay anchored to the **entry hash from the original create** so existing links remain valid. Coordinator logic loads the **latest** `Election` value by walking the creator’s update chain from the create action (see coordinator zome implementation).
+`create_entry` and subsequent **`update_entry`** calls on the creator’s chain may change serialized election bytes (new entry hash). **Ballot and registration links** stay anchored to the **entry hash from the original create** so existing links remain valid. Coordinator logic reads the **latest phase** by walking the creator’s update chain from the create action. Title, options, allowlist and registration cap always come from the **original create**, so an update cannot relabel votes already cast.
 
 ## Payload shape (JSON)
 

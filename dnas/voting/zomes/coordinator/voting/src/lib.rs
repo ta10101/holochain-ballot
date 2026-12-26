@@ -15,24 +15,30 @@ fn entry_hash_from_record(rec: &Record) -> ExternResult<EntryHash> {
     })
 }
 
+fn election_from_record(rec: &Record) -> ExternResult<Election> {
+    rec.entry()
+        .to_app_option()
+        .map_err(|e| wasm_error!(WasmErrorInner::Guest(e.to_string())))?
+        .ok_or_else(|| wasm_error!(WasmErrorInner::Guest("election entry missing".into())))
+}
+
 fn require_election_create_shape(rec: &Record) -> ExternResult<()> {
     if !matches!(rec.action().data, ActionData::Create(_)) {
         return Err(wasm_error!(WasmErrorInner::Guest(
             "election_action must be the election create action hash".into(),
         )));
     }
-    let _: Election = rec
-        .entry()
-        .to_app_option()
-        .map_err(|e| wasm_error!(WasmErrorInner::Guest(e.to_string())))?
-        .ok_or_else(|| wasm_error!(WasmErrorInner::Guest("election entry missing".into())))?;
+    election_from_record(rec)?;
     Ok(())
 }
 
 /// Walk the creator's update chain from the create action to the newest [`Election`] state.
+/// Only the phase is taken from updates. Votes store an option's position, so everything else
+/// stays as created: a modified client could otherwise relabel votes already cast.
 fn get_latest_election_for_create(create_ah: ActionHash) -> ExternResult<(ActionHash, Election)> {
     let create_rec = must_get_valid_record(create_ah.clone())?;
     require_election_create_shape(&create_rec)?;
+    let original = election_from_record(&create_rec)?;
     let creator = create_rec.action().author().clone();
     let mut cur_ah = create_ah;
     let mut cur_rec = create_rec;
@@ -79,12 +85,8 @@ fn get_latest_election_for_create(create_ah: ActionHash) -> ExternResult<(Action
         }
         break;
     }
-    let election: Election = cur_rec
-        .entry()
-        .to_app_option()
-        .map_err(|e| wasm_error!(WasmErrorInner::Guest(e.to_string())))?
-        .ok_or_else(|| wasm_error!(WasmErrorInner::Guest("election entry missing".into())))?;
-    Ok((cur_ah, election))
+    let phase = election_from_record(&cur_rec)?.phase;
+    Ok((cur_ah, Election { phase, ..original }))
 }
 
 fn phase_allows_registration(phase: &ElectionPhase) -> bool {

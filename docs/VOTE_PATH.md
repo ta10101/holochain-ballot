@@ -13,7 +13,7 @@ This doc satisfies **P2.1** in [ROADMAP.md](ROADMAP.md). Pair it with [TALLY_AUD
 
 1. **Create** — `create_election` commits an `Election` (see [ELECTION_LIFECYCLE.md](ELECTION_LIFECYCLE.md) for phases).
 2. **Register** — `register_voter(election_create_action_hash)` commits `Registration` + link from election base → registration action.
-3. **Vote** — `cast_vote({ election_action, choice_index })` commits `Vote` + ballot link; `choice_index` indexes into **`Election.options` from the latest election state** (coordinator), while integrity still validates range against the **create** record’s entry in the StoreEntry callback (options are not edited in v1 updates, so they stay aligned).
+3. **Vote** — `cast_vote({ election_action, choice_index })` commits `Vote` + ballot link; `choice_index` indexes into **`Election.options` from the create record**, in both the coordinator and integrity.
 4. **Tally** — `get_tally(election_create_action_hash)` aggregates ballot links and returns counts + `vote_action_hashes`.
 
 ## Invariants (coordinator + integrity)
@@ -31,6 +31,7 @@ This doc satisfies **P2.1** in [ROADMAP.md](ROADMAP.md). Pair it with [TALLY_AUD
 | Allowlist: if `Election.allowed_voters` is `Some`, only listed agents may register | Integrity `Registration`; coordinator |
 | Registration cap: if `Election.max_registrations` is `Some(n)`, at most **n** distinct registrants | Coordinator (after duplicate check); bounds in integrity |
 | Only **election creator** may `advance_election_phase` | Coordinator |
+| Election updates change **only the phase**; title, options, allowlist and registration cap always come from the create record | Coordinator (updates with other changes are accepted by integrity, but those changes are ignored) |
 | Phase transitions match the allowed graph in [ELECTION_LIFECYCLE.md](ELECTION_LIFECYCLE.md) | Coordinator |
 
 ### How integrity checks "once per agent"
@@ -50,7 +51,7 @@ Phase and `max_registrations` stay coordinator-only: they depend on time and on 
 | `register_voter` wrong phase / allowlist / cap | Rejected with corresponding guest error. |
 | Wrong `expected_phase` on `advance_election_phase` | Rejected: phase changed (optimistic lock). |
 | Non-creator calls `advance_election_phase` | Rejected. |
-| Stale election options | v1 does not mutate `options` after create; if that changes in a future version, recount docs must be updated. |
+| Election update that changes title, options, allowlist or cap (modified client) | Those changes are ignored; only the new phase applies. |
 | Split-brain / partial gossip | Like any DHT app: tallies reflect what the querying peer can **Get** over the network; operators should sync conductors before trusting a snapshot. |
 
 ## Explicit non-goals (v1)
