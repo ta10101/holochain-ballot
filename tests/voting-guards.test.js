@@ -30,7 +30,7 @@ test("rejects second register_voter for same agent", async () => {
       payload: { title: "T", options: ["A", "B"] },
     });
     const dna = alice.cells.find((c) => c.name === "voting")?.cell_id[0];
-    await dhtSync([alice, bob], dna, { interval: 200, timeout: 60_000 });
+    await dhtSync([alice, bob], dna, 200, 60_000);
 
     await alice.appWs.callZome({
       role_name: "voting",
@@ -63,7 +63,7 @@ test("rejects cast_vote without register_voter", async () => {
       payload: { title: "T", options: ["A", "B"] },
     });
     const dna = alice.cells.find((c) => c.name === "voting")?.cell_id[0];
-    await dhtSync([alice, bob], dna, { interval: 200, timeout: 60_000 });
+    await dhtSync([alice, bob], dna, 200, 60_000);
 
     await alice.appWs.callZome({
       role_name: "voting",

@@ -31,7 +31,7 @@ async function withAliceAndRogueBob(seed, run) {
     await scenario.shareAllAgents();
     // Only the coordinator differs, so both are in the same network.
     expect(Buffer.from(cellId(bob)[0])).toEqual(Buffer.from(cellId(alice)[0]));
-    const sync = () => dhtSync([alice, bob], cellId(alice)[0], { interval: 200, timeout: 60_000 });
+    const sync = () => dhtSync([alice, bob], cellId(alice)[0], 200, 60_000);
     const createElection = async (extra = {}) => {
       const ah = await voting(alice, "create_election", {
         title: "Integrity",

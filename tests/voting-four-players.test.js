@@ -37,7 +37,7 @@ test("holochain-ballot: four players, tally 2-1-1, reject double vote", async ()
 
     const dna = a.cells.find((cell) => cell.name === "voting")?.cell_id[0];
     expect(dna).toBeDefined();
-    await dhtSync(players, dna, { interval: 200, timeout: 60_000 });
+    await dhtSync(players, dna, 200, 60_000);
 
     for (const p of players) {
       await p.appWs.callZome({
@@ -63,7 +63,7 @@ test("holochain-ballot: four players, tally 2-1-1, reject double vote", async ()
       });
     }
 
-    await dhtSync(players, dna, { interval: 200, timeout: 60_000 });
+    await dhtSync(players, dna, 200, 60_000);
 
     const tallyA = await a.appWs.callZome({
       role_name: "voting",
