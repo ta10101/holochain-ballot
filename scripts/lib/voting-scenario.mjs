@@ -7,7 +7,7 @@
  */
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { dhtSync, runScenario } from "@holochain/tryorama";
+import { dhtSync, runScenario } from "@holochain-open-dev/tryorama";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const defaultAppPath = path.join(__dirname, "../../workdir/holochain-ballot.happ");

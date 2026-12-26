@@ -17,7 +17,7 @@ This is for local/dev pilots, not certified public election deployment.
   - Docker path: `npm run docker:build:happ`
 - A running conductor with Admin interface available
 - Node.js project with:
-  - `@holochain/client` (repo already pins `^0.20.x`, compatible with Holochain 0.6.x)
+  - `@holochain/client` (repo already pins `^0.21.x`, compatible with Holochain 0.7.x)
 
 ## Zome API surface (current)
 

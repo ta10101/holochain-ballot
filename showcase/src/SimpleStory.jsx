@@ -77,7 +77,7 @@ const STEPS = [
   },
   {
     label: "Links = index",
-    mechanic: "Ballot links from election → vote entries for queries / tally.",
+    mechanic: "Ballot links from election → vote actions for queries / tally.",
     Icon: IconEye,
   },
   {

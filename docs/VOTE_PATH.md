@@ -7,10 +7,12 @@ This doc satisfies **P2.1** in [ROADMAP.md](ROADMAP.md). Pair it with [TALLY_AUD
 - **`election_action` / `election_create_action`:** the **`ActionHash` of the original `create_entry`** for the election. Registration, vote, tally, and phase advances all key off this hash (even after the creator updates election state with `update_entry`).
 - **Link base:** `VoterRegistration` and `Ballot` links are anchored to the **`EntryHash` from that create action** (not from updated election entry hashes).
 
+- **Link target:** both link types point at the **`ActionHash`** of the voter's own `Registration` / `Vote` create action. Entry hashes are not usable here: registrations for one election, and votes for the same option, have identical content and share one entry hash.
+
 ## Intended flow
 
 1. **Create** — `create_election` commits an `Election` (see [ELECTION_LIFECYCLE.md](ELECTION_LIFECYCLE.md) for phases).
-2. **Register** — `register_voter(election_create_action_hash)` commits `Registration` + link from election base → registration entry.
+2. **Register** — `register_voter(election_create_action_hash)` commits `Registration` + link from election base → registration action.
 3. **Vote** — `cast_vote({ election_action, choice_index })` commits `Vote` + ballot link; `choice_index` indexes into **`Election.options` from the latest election state** (coordinator), while integrity still validates range against the **create** record’s entry in the StoreEntry callback (options are not edited in v1 updates, so they stay aligned).
 4. **Tally** — `get_tally(election_create_action_hash)` aggregates ballot links and returns counts + `vote_action_hashes`.
 

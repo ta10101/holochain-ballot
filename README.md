@@ -42,7 +42,7 @@ After the `.happ` exists:
 npm run docker:test
 ```
 
-Vitest files under `tests/`: two-player smoke, **four-player** tally, **guard** cases, **P1** lifecycle/allowlist (`voting-p1.test.js`), **P2** registration cap (`voting-p2.test.js`).
+Vitest files under `tests/`: two-player smoke, **four-player** tally, **guard** cases, **P1** lifecycle/allowlist (`voting-p1.test.js`), **P2** registration cap (`voting-p2.test.js`), **shared entries** — voters with identical registrations/votes (`voting-shared-entries.test.js`).
 
 **CI:** GitHub Actions (`.github/workflows/ci.yml`) runs the same Docker build + Tryorama on push/PR to `main` or `master`.
 

@@ -121,7 +121,7 @@ export function InteractiveVoteLab() {
       add(`   → signed Create on ${voter.name}'s source chain; action hash ${voteAh}`);
       add(`   → integrity validate(): election exists, choice_index in range → Valid`);
       add(`▸ create_link(${state.electionEh} → ${voteEh}, LinkTypes::Ballot)`);
-      add(`   → public Ballot link (election entry → vote entry) for DHT gossip / tally`);
+      add(`   → public Ballot link (election entry → vote action) for DHT gossip / tally`);
 
       setState((prev) => {
         const vote = { voterId, choiceIndex, voteAh, voteEh };

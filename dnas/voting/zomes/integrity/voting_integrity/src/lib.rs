@@ -61,9 +61,9 @@ pub enum EntryTypes {
 
 #[hdk_link_types]
 pub enum LinkTypes {
-    /// Election entry → Vote entry (ballot).
+    /// Election entry → Vote create action (ballot).
     Ballot,
-    /// Election entry → Registration entry.
+    /// Election entry → Registration create action.
     VoterRegistration,
 }
 
@@ -113,7 +113,7 @@ fn genesis_self_check(_data: GenesisSelfCheckData) -> ExternResult<ValidateCallb
 
 #[hdk_extern]
 fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
-    if let Op::StoreEntry(StoreEntry { action, entry }) = op {
+    if let Op::CreateEntry(CreateEntry { action, entry }) = op {
         if let Some(app_def) = action.hashed.content.app_entry_def() {
             match EntryTypes::deserialize_from_type(
                 app_def.zome_index,

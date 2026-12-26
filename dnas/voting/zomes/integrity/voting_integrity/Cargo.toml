@@ -9,5 +9,5 @@ name = "voting_integrity"
 
 [dependencies]
 serde = "1"
-hdi = "=0.7.1-rc.2"
-holochain_serialized_bytes = "=0.0.56"
+hdi = "=0.8.3"
+holochain_serialized_bytes = "=0.0.57"

@@ -140,7 +140,7 @@ export default function App() {
       </details>
 
       <footer style={{ marginTop: "2.5rem", fontSize: 12, color: "var(--muted)" }}>
-        Showcase UI · Holochain 0.6 line ·{" "}
+        Showcase UI · Holochain 0.7 line ·{" "}
         <a href="https://developer.holochain.org" target="_blank" rel="noreferrer">
           developer.holochain.org
         </a>

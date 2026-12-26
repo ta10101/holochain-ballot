@@ -1,0 +1,4 @@
+# Mounted as /root/.gitconfig in the Docker services: the bind-mounted repo is usually
+# owned by the host user, and Nix refuses to open a Git repo with a different owner.
+[safe]
+	directory = /work
