@@ -80,4 +80,4 @@ This is a **practical sketch**, not a formal security audit. It helps readers de
 
 ## Review cadence
 
-When changing DNA or coordinator rules, update this file if **assumptions or mitigations** change. Target: review with releases and [CHANGELOG.md](CHANGELOG.md); roadmap P0–P5 for this repo is **complete** for the transparent ballot path ([ROADMAP.md](ROADMAP.md)).
+When changing DNA or coordinator rules, update this file if **assumptions or mitigations** change. Target: review with releases and [CHANGELOG.md](../CHANGELOG.md); roadmap P0–P5 for this repo is **complete** for the transparent ballot path ([ROADMAP.md](ROADMAP.md)).

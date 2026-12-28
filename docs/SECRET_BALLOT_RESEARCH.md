@@ -141,7 +141,7 @@ Without these, recommendation is **no-go** for secret-ballot implementation in t
 
 ## References (starting points)
 
-- Benaloh et al., *End-to-End Verifiability* (overview): [https://www.usenix.org/conference/evtwote11/end-end-verifiability](https://www.usenix.org/conference/evtwote11/end-end-verifiability)
+- Benaloh et al., *End-to-End Verifiability* (overview): [https://arxiv.org/abs/1504.03778](https://arxiv.org/abs/1504.03778)
 - Adida, *Helios: Web-based Open-Audit Voting*: [https://www.usenix.org/legacy/event/sec08/tech/full_papers/adida/adida.pdf](https://www.usenix.org/legacy/event/sec08/tech/full_papers/adida/adida.pdf)
 - CIVS (Condorcet Internet Voting Service) discussion of trust model trade-offs: [https://civs.cs.columbia.edu/](https://civs.cs.columbia.edu/)
 - NIST election cybersecurity publications portal: [https://www.nist.gov/itl/voting](https://www.nist.gov/itl/voting)
