@@ -29,6 +29,7 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Fixed
 
+- Ctrl+C now stops the Docker demos, including the dashboard
 - `DEMO_PLAYER_COUNT` and `DEMO_LEGACY_FLOW` now reach the Docker demos
 - **BREAKING (security):** The integrity zome now enforces the allowlist, registration before voting, and one registration and one vote per agent. It also rejects updates and deletes of votes and registrations, link deletion, and links to other agents' entries. Previously a modified client could vote repeatedly or remove everyone's votes. The DNA hash changes. Phase and `max_registrations` remain coordinator-only.
 - **Security:** An election creator with a modified client could rename or reorder options after voting, which relabelled votes already cast. Title, options, allowlist and registration cap now always come from the original election; updates only change the phase. Coordinator-only change, so the DNA hash stays the same.
