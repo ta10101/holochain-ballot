@@ -153,3 +153,7 @@ Holochain is not HTTP: there are **no classic request rate limits** on the DHT. 
 - `docs/CLIENT_INTEGRATION.md` — P4 conductor app install + token + zome-call flow
 - `docs/OBSERVABILITY.md` — P4 client/demo error envelope and logging
 - `docs/SECRET_BALLOT_RESEARCH.md` — P5.1 research note (no implementation); **P5.2** **NO-GO** in `docs/SCOPE.md`
+
+## License
+
+[MIT](LICENSE)
