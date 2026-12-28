@@ -152,6 +152,8 @@ Script: `scripts/minimal-client.mjs` (supports env overrides like `HC_ADMIN_URL`
 
 ## Showcase (Vite + React)
 
+**Setup wizard:** `/setup/` ([live](https://holochain-ballot.vercel.app/setup/)) is a clickable prototype for setting up a vote between organizations, for a board, community or classroom, or with custom rules. It is a simulation. Quorum, closing time, abstentions and minutes are not in the hApp yet, and the wizard marks them "Planned".
+
 Educational UI + interactive lab (Alex, Blake, Casey, Dana — same names as the default **four-player** live demo):
 
 ```bash

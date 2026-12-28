@@ -35,6 +35,7 @@ jobs:
           node-version: 24
       - run: npm run showcase:install
       - run: npm run showcase:build
+      - run: npm test --prefix showcase
 
   build-happ:
     runs-on: ubuntu-latest
