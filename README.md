@@ -22,6 +22,12 @@ Lightweight voting hApp: elections, voter registration, ballots, and tallies on 
 
 **Share / awareness:** [docs/LAUNCH_KIT.md](docs/LAUNCH_KIT.md) (copy-paste posts, 30-second pitch, first-week checklist).
 
+## Screenshot
+
+The interactive lab in `showcase/`. It is a simulation in the browser with invented voters, not a running hApp.
+
+![The interactive lab: Alex has voted red and Casey blue, with a log of each step](docs/screenshots/showcase-lab.jpg)
+
 ## Prerequisites
 
 - **Docker** (recommended on Windows), or local **Nix** + `nix develop` with Holonix.
