@@ -20,6 +20,7 @@
     "demo:dashboard": "docker compose -f docker/docker-compose.yml run --rm --service-ports demo-dashboard",
     "demo:dashboard:fresh": "node scripts/fresh-dashboard.mjs",
     "demo:dashboard:local": "node scripts/dashboard-demo.mjs",
+    "docker:client": "docker compose -f docker/docker-compose.yml run --rm client-minimal",
     "client:minimal": "node scripts/minimal-client.mjs",
     "showcase:install": "npm ci --prefix showcase",
     "showcase:dev": "npm run dev --prefix showcase",

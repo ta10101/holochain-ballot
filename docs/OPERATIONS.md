@@ -12,6 +12,7 @@ This document covers day-to-day operator commands for local dev, CI parity, and 
 - Build + package hApp: `npm run docker:build:happ`
 - Run full Tryorama suite: `npm run docker:test`
 - Live browser dashboard: `npm run demo:dashboard`
+- Minimal client against a temporary conductor: `npm run docker:client`
 - Fresh dashboard start (kills stale port mappings): `npm run demo:dashboard:fresh`
 
 ## Docker path (recommended)
@@ -79,6 +80,8 @@ Job `docker-tryorama` runs:
 1. `build-wasm`
 2. `pack-happ`
 3. `tryorama`
+
+Separate jobs build the showcase and run each Docker demo (terminal, dashboard, minimal client).
 
 This mirrors local Docker commands so CI failures can be reproduced with the same compose services.
 

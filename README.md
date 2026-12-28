@@ -28,9 +28,38 @@ The interactive lab in `showcase/`. It is a simulation in the browser with inven
 
 ![The interactive lab: Alex has voted red and Casey blue, with a log of each step](docs/screenshots/showcase-lab.jpg)
 
-## Prerequisites
+## Run it locally
 
-- **Docker** (recommended on Windows), or local **Nix** + `nix develop` with Holonix.
+Just looking? The showcase is online at **https://holochain-ballot.vercel.app** (a simulation, nothing to install).
+
+**You need:** [Git](https://git-scm.com/downloads) and [Node.js 24](https://nodejs.org/) (includes `npm`). To run the real hApp you also need [Docker](https://docs.docker.com/get-started/get-docker/), running. On Windows and macOS that is Docker Desktop. You don't need to install Rust or Holochain; they come with the container.
+
+```bash
+git clone https://github.com/ta10101/holochain-ballot.git
+cd holochain-ballot
+```
+
+**Option 1: the showcase** (simulation, no Docker)
+
+```bash
+npm run showcase:install
+npm run showcase:dev
+```
+
+Open **http://localhost:5175/**.
+
+**Option 2: the real hApp** (Holochain conductors in Docker, with a browser dashboard)
+
+```bash
+npm run docker:build:happ
+npm run demo:dashboard
+```
+
+Open **http://localhost:3456/** and start the demo from the page. **Ctrl+C** in the terminal stops it.
+
+The Docker commands download the Holochain toolchain each time they run, so expect to wait several minutes before anything happens. You only need `docker:build:happ` again after changing the Rust code.
+
+Prefer no Docker? See [Local Nix shell](#local-nix-shell).
 
 ## Build the `.happ` (Docker)
 
@@ -50,7 +79,7 @@ npm run docker:test
 
 Vitest files under `tests/`: two-player smoke, **four-player** tally, **guard** cases, **P1** lifecycle/allowlist (`voting-p1.test.js`), **P2** registration cap (`voting-p2.test.js`), **shared entries** — voters with identical registrations/votes (`voting-shared-entries.test.js`), **integrity rules** attacked by a modified client (`voting-integrity-rules.test.js`, fixture in `tests/fixtures/rogue/`).
 
-**CI:** GitHub Actions (`.github/workflows/ci.yml`) runs the same Docker build + Tryorama on push/PR to `main` or `master`.
+**CI:** GitHub Actions (`.github/workflows/ci.yml`) runs the same Docker build + Tryorama on push/PR to `main` or `master`. It also runs the install steps above: the showcase build and each Docker demo.
 
 ## See the real hApp in the terminal (play-by-play)
 
@@ -99,10 +128,24 @@ With Nix/Holochain on the host (no Docker): `npm ci && npm run demo:dashboard:lo
 
 ## Minimal real client (local conductor)
 
-Run a basic app install + zome flow against a real conductor:
+Installs the app on a real conductor, then runs create, register, vote and tally from Node:
+
+```bash
+npm run docker:client
+```
+
+This starts a temporary conductor and the client in one container. Requires `workdir/holochain-ballot.happ` (run `docker:build:happ` first).
+
+To use your own conductor instead, run `npm ci`, start the conductor with its admin port on 65000, then:
 
 ```bash
 npm run client:minimal
+```
+
+In the [Nix shell](#local-nix-shell), this starts a suitable conductor (leave it running and use a second terminal for the client):
+
+```bash
+echo pass | hc sandbox --piped -f 65000 generate workdir/holochain-ballot.happ --in-process-lair --run 0
 ```
 
 Script: `scripts/minimal-client.mjs` (supports env overrides like `HC_ADMIN_URL`, `HC_APP_PORT`, `HC_HAPP_PATH`).
@@ -122,6 +165,7 @@ The showcase mentions the **live DNA dashboard** on port **3456** when you run `
 
 ```bash
 nix develop
+npm ci
 npm run build:happ
 npm run build:rogue   # test-only modified client
 npm run test:only
