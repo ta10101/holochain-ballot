@@ -87,6 +87,8 @@ services:
     working_dir: /work
     environment:
       DEMO_STEP_MS: ${DEMO_STEP_MS:-1000}
+      DEMO_PLAYER_COUNT: ${DEMO_PLAYER_COUNT:-2}
+      DEMO_LEGACY_FLOW: ${DEMO_LEGACY_FLOW:-}
     volumes:
       - type: bind
         source: ..
@@ -118,6 +120,7 @@ services:
       # Auto timeline: no extra delays (IRL). Set DEMO_AUTO_STEP_MS to add pause ms between steps.
       DEMO_AUTO_STEP_MS: ${DEMO_AUTO_STEP_MS:-0}
       DEMO_DASHBOARD_PORT: "3456"
+      DEMO_LEGACY_FLOW: ${DEMO_LEGACY_FLOW:-}
     volumes:
       - type: bind
         source: ..
@@ -137,3 +140,28 @@ services:
         set -eu
         test -f /work/workdir/holochain-ballot.happ || { echo "Missing workdir/holochain-ballot.happ — run npm run docker:build:happ first"; exit 1; }
         nix develop --accept-flake-config --command bash -lc 'npm ci && node scripts/dashboard-demo.mjs'
+
+  # Temporary conductor + scripts/minimal-client.mjs in one container.
+  # Run: npm run docker:client
+  client-minimal:
+    image: nixos/nix:latest
+    working_dir: /work
+    volumes:
+      - type: bind
+        source: ..
+        target: /work
+      - type: bind
+        source: ./nix.conf
+        target: /etc/nix/nix.conf
+        read_only: true
+      - type: bind
+        source: ./gitconfig
+        target: /root/.gitconfig
+        read_only: true
+    command:
+      - sh
+      - -ec
+      - |
+        set -eu
+        test -f /work/workdir/holochain-ballot.happ || { echo "Missing workdir/holochain-ballot.happ — run npm run docker:build:happ first"; exit 1; }
+        nix develop --accept-flake-config --command bash scripts/client-with-conductor.sh

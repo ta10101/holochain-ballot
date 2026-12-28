@@ -24,3 +24,60 @@ jobs:
 
       - name: Tryorama tests
         run: docker compose -f docker/docker-compose.yml run --rm tryorama
+
+  # The jobs below run the README's "Run it locally" commands as written.
+  showcase:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run showcase:install
+      - run: npm run showcase:build
+
+  build-happ:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm run docker:build:happ
+      - uses: actions/upload-artifact@v4
+        with:
+          name: happ
+          path: workdir/holochain-ballot.happ
+          retention-days: 1
+
+  demos:
+    needs: build-happ
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        demo: [visible, dashboard, client]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: happ
+          path: workdir
+
+      - name: Terminal demo (four players)
+        if: matrix.demo == 'visible'
+        shell: bash
+        run: |
+          DEMO_PLAYER_COUNT=4 DEMO_STEP_MS=0 npm run demo:visible | tee demo.log
+          grep -q "4 real Holochain node(s)" demo.log
+
+      - name: Browser dashboard
+        if: matrix.demo == 'dashboard'
+        shell: bash
+        run: |
+          npm run demo:dashboard > dashboard.log 2>&1 < /dev/null &
+          curl -s --retry 180 --retry-delay 3 --retry-all-errors -o /dev/null http://localhost:3456/ || { cat dashboard.log; exit 1; }
+          curl -sN --max-time 300 http://localhost:3456/events/auto/2 | tee events.log
+          grep -q '"ok":true' events.log || { cat dashboard.log; exit 1; }
+
+      - name: Minimal client
+        if: matrix.demo == 'client'
+        run: npm run docker:client
