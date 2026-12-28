@@ -76,6 +76,10 @@ export default function App() {
           and votes: signed source-chain actions, integrity validation, DHT replication of published data, and tallying
           from links. Use it alongside the Rust zomes in <code className="mono">dnas/voting/</code>.
         </p>
+        <p style={{ margin: "1rem 0 0", fontSize: "1.05rem" }}>
+          New here? <a href={`${import.meta.env.BASE_URL}setup/`}>Try setting up a group vote</a> for a league, board,
+          community or classroom.
+        </p>
       </header>
 
       <SimpleStory />

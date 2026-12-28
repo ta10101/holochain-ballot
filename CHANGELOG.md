@@ -8,6 +8,7 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Added
 
+- Setup wizard prototype in the showcase (`/setup/`), simulated only
 - README "Run it locally" steps, `npm run docker:client`, and CI jobs that run them
 - P3 operator docs:
   - `docs/OPERATIONS.md`
