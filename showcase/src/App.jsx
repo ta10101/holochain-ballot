@@ -21,11 +21,16 @@ export default function App() {
         <code className="mono" style={{ color: "var(--text)" }}>
           npm run demo:dashboard
         </code>{" "}
-        and open{" "}
-        <a href="http://localhost:3456/" style={{ color: "var(--blue)" }}>
-          http://localhost:3456/
+        in a clone of the repo (
+        <a
+          href="https://github.com/ta10101/holochain-ballot#browser-dashboard-live-tryorama--sse"
+          target="_blank"
+          rel="noreferrer"
+          style={{ color: "var(--blue)" }}
+        >
+          setup steps
         </a>
-        . Default run uses four conductors and the same voter names as the lab below (Alex, Blake, Casey, Dana). This
+        ). Default run uses four conductors and the same voter names as the lab below (Alex, Blake, Casey, Dana). This
         page is static; the dashboard streams a real packaged <code className="mono">.happ</code>.{" "}
         <strong>Not</strong> for government or binding public elections—see repo <code className="mono">docs/SCOPE.md</code>.
       </div>
