@@ -6,9 +6,11 @@ name: holochain-ballot
 # Or: npm run docker:build:happ
 # Tests (after .happ exists): npm run docker:test
 
+# init: true lets Ctrl+C stop a container; otherwise the main process ignores it.
 services:
   build-wasm:
     image: nixos/nix:latest
+    init: true
     working_dir: /work
     volumes:
       - type: bind
@@ -31,6 +33,7 @@ services:
 
   pack-happ:
     image: nixos/nix:latest
+    init: true
     working_dir: /work
     environment:
       HOLONIX_REF: ${HOLONIX_REF:-main-0.7}
@@ -60,6 +63,7 @@ services:
 
   tryorama:
     image: nixos/nix:latest
+    init: true
     working_dir: /work
     volumes:
       - type: bind
@@ -84,6 +88,7 @@ services:
   # Same toolchain as tryorama, but runs scripts/visible-voting-demo.mjs (readable play-by-play).
   demo-visible:
     image: nixos/nix:latest
+    init: true
     working_dir: /work
     environment:
       DEMO_STEP_MS: ${DEMO_STEP_MS:-1000}
@@ -113,6 +118,7 @@ services:
   # Run: npm run demo:dashboard   (keep terminal open; Ctrl+C to stop)
   demo-dashboard:
     image: nixos/nix:latest
+    init: true
     working_dir: /work
     ports:
       - "3456:3456"
@@ -145,6 +151,7 @@ services:
   # Run: npm run docker:client
   client-minimal:
     image: nixos/nix:latest
+    init: true
     working_dir: /work
     volumes:
       - type: bind
