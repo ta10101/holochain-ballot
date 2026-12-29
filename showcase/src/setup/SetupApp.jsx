@@ -231,7 +231,7 @@ function QuestionStep({ draft, update, errors }) {
       )}
 
       {has("deadline") && (
-        <Field id="deadline" label="Closing time" hint="Leave empty to close the vote yourself." error={errors.deadline}>
+        <Field id="deadline" label="Closing time" hint="Optional. In this prototype, you close the vote yourself." error={errors.deadline}>
           <input
             id="deadline"
             type="datetime-local"
@@ -288,7 +288,10 @@ function ReviewStep({ draft }) {
         ))}
       </ul>
       {list.some((r) => r.planned) && (
-        <p className="hint">Rules marked "Planned" work in this prototype but are not in the real app yet.</p>
+        <p className="hint">
+          Rules marked "Planned" are not in the real app yet. You can try them here
+          {rules.deadline ? ", but voting will not close by itself at the closing time." : "."}
+        </p>
       )}
       <h2>{rules.members.length} voters</h2>
       <p className="voter-names">{rules.members.join(", ")}</p>
