@@ -30,7 +30,6 @@ export function NetworkDiagram({ pulse }) {
     <svg
       viewBox="0 0 400 220"
       width="100%"
-      height="auto"
       style={{ maxWidth: 420, display: "block" }}
       aria-hidden
     >
